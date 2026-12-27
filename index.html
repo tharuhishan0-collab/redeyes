@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REDEYE Creations — Official Site</title>
+  <style>
+    /* =====================================================================
+       REDEYE Creations — Single-File Editorial & Cinema Studio (Pro Edition)
+       Owner: Tharusha Hishan Alwis | Kalutara / Katukurunda, Sri Lanka
+       Themes: Dark (Red/Black Obsidian), Light (Editorial), Neon (Cyberpunk)
+       Zero external dependencies | Defensive client-side architecture
+       ===================================================================== */
+    :root {
+      --bg: #000000;
+      --surface: rgba(14, 10, 12, 0.88);
+      --header-bg: rgba(8, 5, 6, 0.9);
+      --control-bg: rgba(0, 0, 0, 0.48);
+      --input-bg: rgba(0, 0, 0, 0.64);
+      --text: #f7f4f5;
+      --muted: #b8adb0;
+      --accent: #dc2626;
+      --accent-2: #ef4444;
+      --accent-soft: rgba(220, 38, 38, 0.22);
+      --border: rgba(255, 255, 255, 0.13);
+      --border-accent: rgba(220, 38, 38, 0.45);
+      --shadow-accent: rgba(220, 38, 38, 0.32);
+      --mesh-1: rgba(185, 28, 28, 0.38);
+      --mesh-2: rgba(127, 29, 29, 0.32);
+      --mesh-3: rgba(153, 27, 27, 0.26);
+      --glow-center: rgba(220, 38, 38, 0.16);
+      --grid-overlay: transparent;
+      --btn-grad-start: #dc2626;
+      --btn-grad-end: #991b1b;
+      --badge-text: #fca5a5;
+      --radius: 14px;
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f5f7;
+      --surface: rgba(255, 255, 255, 0.93);
+      --header-bg: rgba(255, 255, 255, 0.93);
+      --control-bg: rgba(241, 243, 246, 0.92);
+      --input-bg: #ffffff;
+      --text: #111318;
+      --muted: #4b5563;
+      --accent: #b91c1c;
+      --accent-2: #dc2626;
+      --accent-soft: rgba(185, 28, 28, 0.11);
+      --border: rgba(17, 24, 39, 0.14);
+      --border-accent: rgba(185, 28, 28, 0.4);
+      --shadow-accent: rgba(185, 28, 28, 0.18);
+      --mesh-1: rgba(220, 38, 38, 0.12);
+      --mesh-2: rgba(148, 163, 184, 0.24);
+      --mesh-3: rgba(248, 113, 113, 0.09);
+      --glow-center: rgba(185, 28, 28, 0.08);
+      --grid-overlay: transparent;
+      --btn-grad-start: #dc2626;
+      --btn-grad-end: #991b1b;
+      --badge-text: #991b1b;
+    }
+
+    html[data-theme="neon"] {
+      --bg: #04040d;
+      --surface: rgba(10, 12, 28, 0.88);
+      --header-bg: rgba(6, 8, 20, 0.92);
+      --control-bg: rgba(5, 7, 19, 0.74);
+      --input-bg: rgba(4, 6, 16, 0.9);
+      --text: #f0f9ff;
+      --muted: #93c5fd;
+      --accent: #00f0ff;
+      --accent-2: #ff007a;
+      --accent-soft: rgba(0, 240, 255, 0.17);
+      --border: rgba(0, 240, 255, 0.3);
+      --border-accent: rgba(255, 0, 122, 0.68);
+      --shadow-accent: rgba(0, 240, 255, 0.4);
+      --mesh-1: rgba(0, 240, 255, 0.25);
+      --mesh-2: rgba(255, 0, 122, 0.25);
+      --mesh-3: rgba(139, 92, 246, 0.24);
+      --glow-center: rgba(0, 240, 255, 0.18);
+      --grid-overlay: repeating-linear-gradient(
+        0deg,
+        rgba(0, 240, 255, 0.045) 0px,
+        rgba(0, 240, 255, 0.045) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      --btn-grad-start: #00c8ff;
+      --btn-grad-end: #ff007a;
+      --badge-text: #67e8f9;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Animated Red-and-Black Obsidian Mesh, Glow, Scanline & Grain */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 75% 55% at 15% 15%, var(--mesh-1), transparent 62%),
+        radial-gradient(ellipse 65% 60% at 85% 25%, var(--mesh-2), transparent 65%),
+        radial-gradient(ellipse 80% 70% at 50% 95%, var(--mesh-3), transparent 68%),
+        var(--bg);
+      animation: meshDrift 18s ease-in-out infinite alternate;
+    }
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle 420px at 50% 42%, var(--glow-center), transparent 72%);
+      animation: lensBreath 9s ease-in-out infinite;
+    }
+    .bg-scan {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: var(--grid-overlay);
+    }
+    .bg-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.065;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.72) 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
+    }
+    html[data-theme="light"] .bg-grain { opacity: 0.03; }
+    @keyframes meshDrift {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.06) translate3d(-1.5%, 1.2%, 0); }
+      100% { transform: scale(1.03) translate3d(1.8%, -1.4%, 0); }
+    }
+    @keyframes lensBreath {
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 0.95; transform: scale(1.08); }
+    }
+
+    /* Main Shell */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 18px 18px 64px;
+    }
+
+    /* Header & Strict 3-Tab Navigation */
+    header {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+    html[data-theme="neon"] header {
+      box-shadow: 0 0 26px rgba(0, 240, 255, 0.16), inset 0 0 12px rgba(255, 0, 122, 0.08);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+    }
+    nav[role="tablist"] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: var(--control-bg);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--border); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--text);
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      box-shadow: 0 0 18px var(--shadow-accent);
+    }
+    /* Sequenced Main-Tab / Tag Animation States */
+    .tab-btn.tag-animating {
+      animation: tabTagPulse 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .tab-btn.tag-animating[data-tag-role="home"] {
+      animation-name: homeTagSweep;
+    }
+    .tab-btn.tag-animating[data-tag-role="blog"] {
+      animation-name: portfolioTagShutter;
+    }
+    .tab-btn.tag-animating[data-tag-role="order"] {
+      animation-name: orderTagLock;
+    }
+    @keyframes homeTagSweep {
+      0% { transform: translateY(6px) scale(0.95); letter-spacing: 0.14em; box-shadow: 0 0 0 transparent; }
+      55% { transform: translateY(-2px) scale(1.04); letter-spacing: 0.05em; box-shadow: 0 0 26px var(--shadow-accent); }
+      100% { transform: translateY(0) scale(1); letter-spacing: normal; box-shadow: 0 0 18px var(--shadow-accent); }
+    }
+    @keyframes portfolioTagShutter {
+      0% { clip-path: inset(0 100% 0 0); transform: translateX(-8px); filter: brightness(1.4); }
+      65% { clip-path: inset(0 0 0 0); transform: translateX(2px); filter: brightness(1.18); }
+      100% { clip-path: inset(0 0 0 0); transform: translateX(0); filter: brightness(1); }
+    }
+    @keyframes orderTagLock {
+      0% { transform: scale(0.92); opacity: 0.45; }
+      60% { transform: scale(1.05); opacity: 1; box-shadow: 0 0 24px var(--shadow-accent); }
+      100% { transform: scale(1); opacity: 1; box-shadow: 0 0 18px var(--shadow-accent); }
+    }
+    .heading-shutter-reveal {
+      display: inline-block;
+      animation: headingShutterWipe 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes headingShutterWipe {
+      0% { clip-path: inset(0 0 100% 0); transform: translateY(10px); text-shadow: 0 0 28px var(--shadow-accent); }
+      100% { clip-path: inset(0 0 0 0); transform: translateY(0); text-shadow: 0 0 14px var(--shadow-accent); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tab-btn.tag-animating,
+      .heading-shutter-reveal,
+      .reveal-line,
+      .hero-char,
+      .drone-svg,
+      .cm-silhouette,
+      .cm-flash-pulse {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Three-Button Theme Switcher (Dark / Light / Neon) */
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--control-bg);
+    }
+    .theme-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .theme-btn:hover { color: var(--text); }
+    .theme-btn[aria-pressed="true"] {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--btn-grad-start), var(--btn-grad-end));
+      border-color: var(--border-accent);
+      box-shadow: 0 0 14px var(--shadow-accent);
+    }
+    html[data-theme="neon"] .theme-btn[aria-pressed="true"] {
+      color: #04040d;
+    }
+
+    /* Buttons */
+    .btn, .btn-primary, .btn-sm {
+      appearance: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--control-bg);
+      color: var(--text);
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+    .btn:hover { border-color: var(--border-accent); }
+    .btn-primary {
+      border: 1px solid var(--border-accent);
+      background: linear-gradient(135deg, var(--btn-grad-start), var(--btn-grad-end));
+      color: #ffffff;
+      padding: 10px 18px;
+      font-size: 13px;
+      box-shadow: 0 8px 24px var(--shadow-accent);
+    }
+    html[data-theme="neon"] .btn-primary {
+      color: #04040d;
+      font-weight: 800;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-cta-lg {
+      padding: 16px 26px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      border-radius: 14px;
+      min-width: 220px;
+      flex: 1 1 220px;
+    }
+    .btn-cta-lg:hover { transform: translateY(-2px); }
+    .studio-quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .portfolio-link-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-accent);
+      background: var(--control-bg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .portfolio-link-bar label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--badge-text);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .portfolio-link-bar input {
+      flex: 1 1 240px;
+      min-width: 180px;
+    }
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: var(--control-bg);
+      color: var(--text);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .btn-sm:hover { border-color: var(--border-accent); }
+
+    /* Presets Row on Order Tab */
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    /* Toast Notification */
+    #toastBanner {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 5200;
+      max-width: min(380px, 90vw);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-accent);
+      background: var(--header-bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 18px var(--shadow-accent);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #toastBanner.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* CAASL Permit Modal / Drawer */
+    #caaslModal {
+      position: fixed;
+      inset: 0;
+      z-index: 4900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+    }
+    #caaslModal.open { display: flex; }
+    .modal-card {
+      width: min(560px, 100%);
+      padding: 22px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .modal-card h3 { margin: 0 0 8px; font-size: 18px; }
+    .modal-card ul { margin: 10px 0 18px; padding-left: 18px; color: var(--muted); font-size: 13px; }
+    .modal-card li { margin-bottom: 6px; }
+
+    /* Inline Error Boundary */
+    #errorBanner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      background: rgba(127, 29, 29, 0.42);
+      color: #fecaca;
+      font-size: 13px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Tab Panels & Post-Door Text Reveal */
+    .tab-panel { display: none; margin-top: 22px; }
+    .tab-panel.active { display: block; }
+
+    .reveal-line, .hero-char { opacity: 1; transform: none; }
+    .tab-panel.reveal-pending .reveal-line { opacity: 0; transform: translateY(14px); }
+    .tab-panel.reveal-active .reveal-line {
+      animation: lineReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes lineReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-char { display: inline-block; opacity: 1; transform: none; }
+    .tab-panel.reveal-pending .hero-char { opacity: 0; transform: translateY(16px); }
+    .tab-panel.reveal-active .hero-char {
+      animation: charReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes charReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero & Photography Animations */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 30px 24px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.35);
+    }
+    html[data-theme="neon"] .hero {
+      box-shadow: 0 0 38px rgba(0, 240, 255, 0.16), inset 0 0 24px rgba(255, 0, 122, 0.08);
+    }
+    .bokeh-sweep {
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle 95px at 20% 35%, var(--accent-soft), transparent 70%),
+        radial-gradient(circle 140px at 78% 68%, var(--glow-center), transparent 72%);
+      animation: bokehDrift 14s ease-in-out infinite alternate;
+    }
+    @keyframes bokehDrift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+      100% { transform: translate3d(2.5%, 2%, 0) scale(1.06); }
+    }
+    .aperture-ring {
+      position: absolute;
+      right: -56px;
+      top: -56px;
+      width: 220px;
+      height: 220px;
+      pointer-events: none;
+      opacity: 0.26;
+      animation: irisSpin 28s linear infinite;
+    }
+    @keyframes irisSpin {
+      from { transform: rotate(0deg) scale(0.97); }
+      50% { transform: rotate(180deg) scale(1.04); }
+      to { transform: rotate(360deg) scale(0.97); }
+    }
+    .viewfinder-overlay {
+      position: absolute;
+      inset: 12px;
+      pointer-events: none;
+      z-index: 1;
+      border: 1px dashed var(--border);
+      border-radius: calc(var(--radius) - 4px);
+    }
+    .vf-rule-h, .vf-rule-v {
+      position: absolute;
+      background: var(--border);
+      opacity: 0.45;
+    }
+    .vf-rule-h { left: 0; right: 0; height: 1px; top: 33.33%; box-shadow: 0 calc(100% * 0.333) 0 var(--border); }
+    .vf-rule-v { top: 0; bottom: 0; width: 1px; left: 33.33%; box-shadow: calc(100% * 0.333) 0 0 var(--border); }
+    .vf-bracket {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: var(--accent);
+      border-style: solid;
+      border-width: 0;
+    }
+    .vf-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+    .vf-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+    .vf-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+    .vf-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+    .focus-reticle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 48px;
+      height: 48px;
+      margin: -24px 0 0 -24px;
+      border: 1px solid var(--border-accent);
+      border-radius: 999px;
+      animation: focusPulse 4.6s ease-in-out infinite;
+    }
+    .focus-reticle::before, .focus-reticle::after {
+      content: "";
+      position: absolute;
+      background: var(--accent);
+      opacity: 0.55;
+    }
+    .focus-reticle::before { top: 50%; left: -8px; right: -8px; height: 1px; }
+    .focus-reticle::after { left: 50%; top: -8px; bottom: -8px; width: 1px; }
+    @keyframes focusPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.28; }
+      50% { transform: scale(1.12); opacity: 0.72; }
+    }
+    .hero > *:not(.viewfinder-overlay):not(.aperture-ring):not(.bokeh-sweep) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    html[data-theme="neon"] .eyebrow {
+      color: var(--accent);
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.65);
+    }
+    .hero-title {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 5vw, 48px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    html[data-theme="neon"] .hero-title {
+      text-shadow: 0 0 24px rgba(0, 240, 255, 0.45), 0 0 44px rgba(255, 0, 122, 0.28);
+    }
+    .lead {
+      margin: 0 0 20px;
+      max-width: 74ch;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .section-title {
+      margin: 28px 0 12px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      header { position: static; }
+    }
+
+    .card {
+      padding: 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    html[data-theme="neon"] .card { box-shadow: 0 0 20px rgba(0, 240, 255, 0.09); }
+    .card h3 { margin: 0 0 6px; font-size: 15px; }
+    .card p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-accent);
+      color: var(--badge-text);
+      background: var(--accent-soft);
+      margin-bottom: 10px;
+    }
+    .preview-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: var(--control-bg);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Studio / About Photographer & Patrolling Drone Stage */
+    .studio-motion-card {
+      position: relative;
+      overflow: hidden;
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border-accent);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.95fr);
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 780px) { .studio-motion-card { grid-template-columns: 1fr; } }
+    .motion-stage {
+      position: relative;
+      height: 128px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 72% 32%, var(--accent-soft), transparent 58%),
+        var(--control-bg);
+      overflow: hidden;
+    }
+    .patrol-drone {
+      position: absolute;
+      top: 10px;
+      left: 6%;
+      width: 82px;
+      height: 36px;
+      color: var(--accent-2);
+      animation: dronePatrol 9s ease-in-out infinite alternate;
+    }
+    @keyframes dronePatrol {
+      0% { transform: translateX(0) translateY(0); }
+      50% { transform: translateX(120px) translateY(6px); }
+      100% { transform: translateX(225px) translateY(-3px); }
+    }
+    .photographer-rig {
+      position: absolute;
+      bottom: 6px;
+      left: 16px;
+      width: 118px;
+      height: 92px;
+      color: var(--text);
+    }
+    .camera-snap {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cameraSnapPulse 4.8s ease-in-out infinite;
+    }
+    .shutter-beam {
+      transform-box: fill-box;
+      transform-origin: left center;
+      opacity: 0;
+      animation: shutterBeamPulse 4.8s ease-in-out infinite;
+    }
+    @keyframes cameraSnapPulse {
+      0%, 62%, 100% { transform: translate(0, 0) scale(1); }
+      68% { transform: translate(3px, -2px) scale(1.07); }
+      74% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes shutterBeamPulse {
+      0%, 65%, 100% { opacity: 0; transform: scaleX(0.3); }
+      70% { opacity: 0.95; transform: scaleX(1.15); }
+      78% { opacity: 0; transform: scaleX(1.3); }
+    }
+
+    /* Non-Blocking Left-to-Right Cameraman Watermark / Flash Overlay */
+    #cameramanWatermarkOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 3800;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      overflow: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #cameramanWatermarkOverlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .cm-watermark-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, var(--accent-soft), transparent 68%);
+    }
+    .cm-silhouette {
+      width: min(560px, 92vw);
+      height: auto;
+      color: rgba(255, 255, 255, 0.16);
+      filter: drop-shadow(0 0 28px var(--shadow-accent));
+      transform: translate3d(-42vw, 14vh, 0) scale(0.86);
+      opacity: 0;
+    }
+    html[data-theme="light"] .cm-silhouette { color: rgba(17, 24, 39, 0.14); }
+    html[data-theme="neon"] .cm-silhouette { color: rgba(0, 240, 255, 0.24); }
+    #cameramanWatermarkOverlay.active .cm-silhouette {
+      animation: cmWalkAndAimLtr 4.2s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+    }
+    @keyframes cmWalkAndAimLtr {
+      0% { transform: translate3d(-44vw, 14vh, 0) scale(0.86); opacity: 0; }
+      24% { transform: translate3d(-10vw, 4vh, 0) scale(0.98); opacity: 0.72; }
+      52% { transform: translate3d(0vw, 0vh, 0) scale(1.06); opacity: 0.88; }
+      74% { transform: translate3d(6vw, -1vh, 0) scale(1.08); opacity: 0.82; }
+      100% { transform: translate3d(46vw, 12vh, 0) scale(0.92); opacity: 0; }
+    }
+    .cm-flash-pulse {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.75), var(--accent-soft) 48%, transparent 78%);
+      opacity: 0;
+    }
+    #cameramanWatermarkOverlay.flashing .cm-flash-pulse {
+      animation: cmFlashToggle 0.75s ease-out forwards;
+    }
+    @keyframes cmFlashToggle {
+      0% { opacity: 0; }
+      20% { opacity: 0.88; }
+      55% { opacity: 0.16; }
+      72% { opacity: 0.65; }
+      100% { opacity: 0; }
+    }
+
+    /* Exposure Simulator */
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+    @media (max-width: 720px) { .controls-row { grid-template-columns: 1fr; } }
+    .control-box {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--control-bg);
+      border: 1px solid var(--border);
+    }
+    .control-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .ev-readout {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Forms & Queue */
+    .search-input, input[type="text"], input[type="tel"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    input[readonly] { opacity: 0.85; border-color: var(--border-accent); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    @media (max-width: 720px) { .form-grid { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .inline-lock { display: flex; gap: 8px; align-items: center; }
+
+    .queue-item {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--control-bg);
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .status-msg { margin-top: 10px; font-size: 12px; color: var(--badge-text); min-height: 18px; }
+
+    /* ~5.2s WELCOME Splash Intro (#splashScreen) */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 45%, var(--accent-soft), transparent 62%),
+        #000000;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+      overflow: hidden;
+    }
+    #splashScreen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .drone-track {
+      position: relative;
+      width: min(780px, 92vw);
+      height: 82px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      border-bottom: 1px dashed var(--border-accent);
+    }
+    .drone-svg {
+      position: absolute;
+      top: 12px;
+      left: -140px;
+      width: 126px;
+      height: 56px;
+      color: #ffffff;
+      filter: drop-shadow(0 0 14px var(--accent));
+      animation: droneFly 5.2s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+    }
+    .rotor-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rotorSpin 0.24s linear infinite;
+    }
+    @keyframes rotorSpin {
+      from { transform: scaleX(1); }
+      50% { transform: scaleX(0.28); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes droneFly {
+      0% { transform: translateX(0) translateY(8px) scale(0.92); opacity: 0.25; }
+      15% { opacity: 1; }
+      55% { transform: translateX(350px) translateY(-6px) scale(1.04); opacity: 1; }
+      100% { transform: translateX(880px) translateY(4px) scale(0.96); opacity: 0.15; }
+    }
+    .welcome-letters {
+      display: flex;
+      gap: clamp(8px, 2.2vw, 22px);
+      font-size: clamp(28px, 6.5vw, 60px);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+      text-shadow: 0 0 32px var(--shadow-accent);
+    }
+    .welcome-letters span {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: welcomeLetter 0.65s ease forwards;
+    }
+    @keyframes welcomeLetter {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .splash-sub {
+      margin-top: 14px;
+      font-size: clamp(14px, 2.4vw, 20px);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--badge-text);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .splash-sub.visible { opacity: 1; }
+    .splash-skip { margin-top: 28px; }
+
+    /* Ultra-Slow Solid Pitch-Black (#000000) Dual-Door Transition */
+    #doorOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 4500;
+      display: flex;
+      pointer-events: none;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    #doorOverlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .door-half {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      background: #000000;
+      overflow: hidden;
+      will-change: transform;
+    }
+    #doorOverlay.closing .door-half {
+      transition: transform 1.25s cubic-bezier(0.22, 0.85, 0.36, 1);
+    }
+    #doorOverlay.opening .door-half {
+      transition: transform 1.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .door-left {
+      border-right: 1px solid var(--border-accent);
+      transform: translateX(-100%);
+    }
+    .door-right {
+      border-left: 1px solid var(--border-accent);
+      transform: translateX(100%);
+    }
+    #doorOverlay.closing .door-left,
+    #doorOverlay.closing .door-right { transform: translateX(0); }
+    #doorOverlay.opening .door-left { transform: translateX(-100%); }
+    #doorOverlay.opening .door-right { transform: translateX(100%); }
+
+    .door-word {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(22px, 4.6vw, 44px);
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 0 28px var(--shadow-accent);
+      white-space: nowrap;
+      user-select: none;
+    }
+    .door-left .door-word { right: 8px; }
+    .door-right .door-word { left: 8px; }
+
+    footer {
+      margin-top: 36px;
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--header-bg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-scan" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <!-- Splash Intro (#splashScreen) -->
+  <div id="splashScreen" role="dialog" aria-label="Welcome Splash">
+    <div class="drone-track" aria-hidden="true">
+      <svg class="drone-svg" viewBox="0 0 126 56" fill="none">
+        <line x1="18" y1="13" x2="44" y2="27" stroke="currentColor" stroke-width="2.2" />
+        <line x1="108" y1="13" x2="82" y2="27" stroke="currentColor" stroke-width="2.2" />
+        <ellipse class="rotor-spin" cx="18" cy="12" rx="14" ry="3.2" stroke="#ef4444" stroke-width="1.9" />
+        <ellipse class="rotor-spin" cx="108" cy="12" rx="14" ry="3.2" stroke="#ef4444" stroke-width="1.9" />
+        <rect x="40" y="23" width="46" height="16" rx="7" fill="#111111" stroke="currentColor" stroke-width="2" />
+        <circle cx="63" cy="31" r="4.5" fill="#dc2626" />
+        <line x1="10" y1="45" x2="36" y2="45" stroke="rgba(239,68,68,0.45)" stroke-width="1.6" stroke-dasharray="6 5" />
+      </svg>
+    </div>
+    <div id="welcomeLetters" class="welcome-letters" aria-label="WELCOME"></div>
+    <div id="splashSub" class="splash-sub">to Redeye official site</div>
+    <button type="button" class="btn splash-skip" id="skipSplashBtn">Skip Intro</button>
+  </div>
+
+  <!-- Ultra-Slow Dual-Door Transition (#doorOverlay) -->
+  <div id="doorOverlay" aria-hidden="true">
+    <div class="door-half door-left"><span class="door-word">Redeye</span></div>
+    <div class="door-half door-right"><span class="door-word">Creations</span></div>
+  </div>
+
+  <!-- Non-Blocking Left-to-Right Cameraman Watermark / Flash Overlay -->
+  <div id="cameramanWatermarkOverlay" aria-hidden="true">
+    <div class="cm-flash-pulse"></div>
+    <div class="cm-watermark-layer">
+      <svg class="cm-silhouette" viewBox="0 0 520 340" fill="none">
+        <circle cx="260" cy="116" r="34" fill="currentColor" />
+        <path d="M165 340C172 246 206 196 260 196C314 196 348 246 355 340H165Z" fill="currentColor" />
+        <rect x="206" y="130" width="108" height="62" rx="14" fill="rgba(0,0,0,0.55)" stroke="currentColor" stroke-width="8" />
+        <circle cx="260" cy="161" r="24" fill="#000000" stroke="#ef4444" stroke-width="6" />
+        <circle cx="260" cy="161" r="10" fill="rgba(248,113,113,0.75)" />
+        <rect x="292" y="114" width="22" height="14" rx="4" fill="#fca5a5" />
+        <text x="260" y="302" text-anchor="middle" fill="rgba(255,255,255,0.28)" font-size="18" font-weight="800" letter-spacing="8">REDEYE WATERMARK</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- CAASL / Aerial Permit Modal -->
+  <div id="caaslModal" role="dialog" aria-modal="true" aria-labelledby="caaslTitle" onclick="if(event.target===this)closeCaaslModal()">
+    <div class="modal-card">
+      <span class="badge">Kalutara / Katukurunda • Flight Ops</span>
+      <h3 id="caaslTitle" data-i18n="caaslTitle">Aerial / CAASL Permit Info</h3>
+      <ul id="caaslChecklist">
+        <li data-i18n="caasl1">Pre-flight airspace check for coastal Kalutara, Katukurunda &amp; resort perimeters.</li>
+        <li data-i18n="caasl2">Civil Aviation Authority of Sri Lanka (CAASL) registration &amp; clearance coordination.</li>
+        <li data-i18n="caasl3">Visual Line of Sight (VLOS) spotter &amp; wind/weather telemetry verification.</li>
+        <li data-i18n="caasl4">No-fly buffer around active airfields, crowds, and restricted heritage zones.</li>
+      </ul>
+      <div class="actions">
+        <button type="button" class="btn-primary" onclick="openQuickQuote('Aerial Droneography (CAASL Permit Check)')">Request Drone Quote</button>
+        <button type="button" class="btn" onclick="closeCaaslModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toastBanner" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <header>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>REDEYE Creations</span>
+      </div>
+
+      <nav role="tablist" aria-label="Primary Navigation">
+        <button id="tab-home" class="tab-btn" data-tag-role="home" role="tab" aria-selected="true" onclick="requestTab('home')">Home</button>
+        <button id="tab-blog" class="tab-btn" data-tag-role="blog" role="tab" aria-selected="false" onclick="requestTab('blog')">Blog - Portfolio</button>
+        <button id="tab-order" class="tab-btn" data-tag-role="order" role="tab" aria-selected="false" onclick="requestTab('order')">Order</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="Theme Switcher">
+          <button type="button" class="theme-btn" id="theme-dark" onclick="setTheme('dark')" aria-pressed="true">Dark</button>
+          <button type="button" class="theme-btn" id="theme-light" onclick="setTheme('light')" aria-pressed="false">Light</button>
+          <button type="button" class="theme-btn" id="theme-neon" onclick="setTheme('neon')" aria-pressed="false">Neon</button>
+        </div>
+        <button type="button" class="btn-sm" id="langToggleBtn" onclick="toggleLang()">EN / SI</button>
+        <button type="button" class="btn-sm" id="cmToggleBtn" onclick="toggleCameramanWatermark()" aria-pressed="true">Watermark: ON</button>
+        <button type="button" class="btn-sm" onclick="testCameramanFlash()">Test Cameraman Flash</button>
+        <button type="button" class="btn-sm" onclick="replaySplash()">Replay Splash</button>
+      </div>
+    </header>
+
+    <div id="errorBanner" role="alert">
+      <span id="errorText">Recovery Notice: An issue was cleared.</span>
+      <button type="button" class="btn-sm" onclick="resetSystemState()">Reset</button>
+    </div>
+
+    <!-- TAB 1: HOME -->
+    <section id="panel-home" class="tab-panel active" role="tabpanel" aria-labelledby="tab-home">
+      <div class="hero">
+        <div class="bokeh-sweep" aria-hidden="true"></div>
+        <svg class="aperture-ring" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <circle cx="100" cy="100" r="84" stroke="currentColor" stroke-width="1.5" stroke-dasharray="18 10" />
+          <polygon points="100,24 166,62 166,138 100,176 34,138 34,62" stroke="currentColor" stroke-width="1.2" opacity="0.65" />
+          <circle cx="100" cy="100" r="46" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 8" />
+        </svg>
+        <div class="viewfinder-overlay" aria-hidden="true">
+          <span class="vf-rule-h"></span>
+          <span class="vf-rule-v"></span>
+          <span class="vf-bracket vf-tl"></span>
+          <span class="vf-bracket vf-tr"></span>
+          <span class="vf-bracket vf-bl"></span>
+          <span class="vf-bracket vf-br"></span>
+          <span class="focus-reticle"></span>
+        </div>
+        <div class="eyebrow reveal-line" data-i18n="homeEyebrow">Kalutara, Sri Lanka • Tharusha Hishan Alwis</div>
+        <h1 id="heroHeading" class="hero-title" data-text="REDEYE Creations Official Site"></h1>
+        <p class="lead reveal-line" data-i18n="homeLead">
+          Commercial promotional films, multi-cam videography, CAASL-registered droneography, and editorial photography. Featured production notes include Lake House campaigns, Canon XA60 cinema capture, and Nikon D5600 stills.
+        </p>
+        <div class="actions reveal-line">
+          <button type="button" class="btn-primary btn-cta-lg" onclick="openPortfolioTab()" data-i18n="ctaBlog">Open Portfolio</button>
+          <button type="button" class="btn btn-cta-lg" style="border-color:var(--border-accent);box-shadow:0 6px 20px var(--shadow-accent);" onclick="openOrderTab()" data-i18n="ctaOrder">Place an Order</button>
+        </div>
+        <div class="studio-quick-bar reveal-line" aria-label="Studio Quick Actions">
+          <button type="button" class="btn-sm" onclick="openQuickQuote('General Studio Quote')" data-i18n="quickQuoteBtn">Quick WhatsApp Quote</button>
+          <button type="button" class="btn-sm" onclick="copyContactWa()" data-i18n="copyContactBtn">Copy Contact / WhatsApp</button>
+          <button type="button" class="btn-sm" onclick="openCaaslModal()" data-i18n="caaslBtn">Aerial / CAASL Permit Info</button>
+          <button type="button" class="btn-sm" onclick="replaySplash()" data-i18n="replaySplashBtn">Replay Welcome Splash</button>
+          <button type="button" class="btn-sm" onclick="exportQueueJson()" data-i18n="exportQueueBtn">Export Queue JSON</button>
+        </div>
+      </div>
+
+      <h2 class="section-title reveal-line" data-i18n="channelsTitle">Official Website &amp; Channels Hub</h2>
+      <div class="grid-4" id="channelsGrid"></div>
+
+      <!-- Studio / About Photographer & Patrolling Drone Stage -->
+      <div class="studio-motion-card reveal-line" aria-label="About Studio Motion">
+        <div>
+          <span class="badge" data-i18n="aboutBadge">About Studio • Field Unit</span>
+          <h3 style="margin:0 0 6px;font-size:17px;" data-i18n="aboutTitle">Photographer &amp; Aerial Patrol Rig</h3>
+          <p style="margin:0;color:var(--muted);font-size:13px;" data-i18n="aboutDesc">
+            After each dual-door tab transition clears, a non-blocking watermark cameraman enters from the left, aims toward the frame, fires a flash toggle, and sweeps out to the right on a 10-second ambient cycle.
+          </p>
+        </div>
+        <div class="motion-stage">
+          <svg class="patrol-drone" viewBox="0 0 92 40" fill="none" aria-hidden="true">
+            <line x1="14" y1="10" x2="34" y2="21" stroke="currentColor" stroke-width="2" />
+            <line x1="78" y1="10" x2="58" y2="21" stroke="currentColor" stroke-width="2" />
+            <ellipse class="rotor-spin" cx="14" cy="9" rx="11" ry="2.6" stroke="currentColor" stroke-width="1.6" />
+            <ellipse class="rotor-spin" cx="78" cy="9" rx="11" ry="2.6" stroke="currentColor" stroke-width="1.6" />
+            <rect x="30" y="18" width="32" height="12" rx="5" fill="#111111" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="46" cy="24" r="3.2" fill="currentColor" />
+          </svg>
+          <svg class="photographer-rig" viewBox="0 0 130 96" fill="none" aria-hidden="true">
+            <circle cx="44" cy="24" r="10" fill="currentColor" opacity="0.9" />
+            <path d="M24 88C27 56 35 40 46 40C58 40 66 56 69 88H24Z" fill="currentColor" opacity="0.82" />
+            <g class="camera-snap">
+              <rect x="52" y="25" width="30" height="18" rx="4" fill="#141414" stroke="currentColor" stroke-width="2" />
+              <circle cx="67" cy="34" r="5" fill="var(--accent)" />
+              <rect x="74" y="20" width="7" height="5" rx="1.5" fill="#ffffff" />
+            </g>
+            <polygon class="shutter-beam" points="82,34 128,12 128,56" fill="var(--accent-soft)" />
+          </svg>
+        </div>
+      </div>
+
+      <h2 class="section-title reveal-line" data-i18n="simTitle">Live Exposure &amp; Telemetry Simulator</h2>
+      <div class="card reveal-line">
+        <div class="controls-row">
+          <div class="control-box">
+            <label><span>ISO</span><span id="isoVal">400</span></label>
+            <input type="range" id="isoRange" min="100" max="6400" step="100" value="400" oninput="updateSim()" />
+          </div>
+          <div class="control-box">
+            <label><span>Shutter (1/s)</span><span id="shutterVal">100</span></label>
+            <input type="range" id="shutterRange" min="50" max="1000" step="50" value="100" oninput="updateSim()" />
+          </div>
+          <div class="control-box">
+            <label><span>Altitude (m)</span><span id="altVal">65</span></label>
+            <input type="range" id="altRange" min="10" max="120" step="5" value="65" oninput="updateSim()" />
+          </div>
+        </div>
+        <div class="ev-readout" id="evReadout"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BLOG - PORTFOLIO -->
+    <section id="panel-blog" class="tab-panel" role="tabpanel" aria-labelledby="tab-blog">
+      <div id="portfolio-showcase" class="hero">
+        <div class="eyebrow reveal-line" data-i18n="blogEyebrow">Editorial Dispatches &amp; Reels</div>
+        <h2 id="blogHeading" class="hero-title reveal-line" style="font-size:clamp(26px,4vw,38px);" data-i18n="blogTitle">Blog - Portfolio</h2>
+        <p class="lead reveal-line" data-i18n="blogLead">Filter Lake House promotional work, Canon XA60, Nikon D5600, aerial drone cinematography, and event/wedding/macro/Milky Way shoots.</p>
+        <div class="portfolio-link-bar reveal-line">
+          <label for="portfolioUrlInput" data-i18n="portfolioLinkLabel">Portfolio Link</label>
+          <input type="text" id="portfolioUrlInput" value="https://tharushahishanofficial.blogspot.com/" onchange="savePortfolioUrl()" aria-label="Portfolio Link URL" />
+          <button type="button" class="btn-sm" onclick="copyPortfolioUrl()" data-i18n="copyLinkBtn">Copy Link</button>
+          <button type="button" class="btn-sm" onclick="openPortfolioUrl()" data-i18n="openLinkBtn">Open Link</button>
+        </div>
+        <div style="margin-top:12px;">
+          <input type="search" id="blogSearch" class="search-input reveal-line" placeholder="Search Lake House, XA60, D5600, drone, wedding, macro, Milky Way..." oninput="renderBlog()" />
+        </div>
+      </div>
+      <div class="grid-2" id="blogGrid" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- TAB 3: ORDER FORM -->
+    <section id="panel-order" class="tab-panel" role="tabpanel" aria-labelledby="tab-order">
+      <div class="grid-2">
+        <div class="card reveal-line">
+          <span class="badge">Direct Routing • 0723344343</span>
+          <h3 id="orderHeading">Commission &amp; Booking Form</h3>
+          <div class="presets-row" aria-label="Gear & Packages Presets">
+            <button type="button" class="btn-sm" onclick="applyPreset('wedding')">Wedding &amp; Event Coverage</button>
+            <button type="button" class="btn-sm" onclick="applyPreset('drone')">Aerial Drone Reel</button>
+            <button type="button" class="btn-sm" onclick="applyPreset('promo')">Commercial Promo</button>
+            <button type="button" class="btn-sm" onclick="applyPreset('astro')">Macro &amp; Astro Shoot</button>
+          </div>
+          <form id="orderForm" onsubmit="submitOrder(event)">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="ownerWa">Owner / Studio WhatsApp (Locked Default)</label>
+                <div class="inline-lock">
+                  <input type="tel" id="ownerWa" value="0723344343" readonly />
+                  <button type="button" class="btn-sm" id="lockWaBtn" onclick="toggleWaLock()">Unlock</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="clientName">Client Name</label>
+                <input type="text" id="clientName" required placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label for="clientPhone">Client WhatsApp</label>
+                <input type="tel" id="clientPhone" required placeholder="07X XXX XXXX" />
+              </div>
+              <div class="field">
+                <label for="serviceType">Service</label>
+                <select id="serviceType">
+                  <option value="Commercial Promo Video">Commercial Promo Video</option>
+                  <option value="Aerial Droneography">Aerial Droneography</option>
+                  <option value="Multi-Cam Event (XA60)">Multi-Cam Event (XA60)</option>
+                  <option value="Editorial Photography (D5600)">Editorial Photography (D5600)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="shootDate">Preferred Date</label>
+                <input type="date" id="shootDate" />
+              </div>
+              <div class="field full">
+                <label for="brief">Project Brief</label>
+                <textarea id="brief" rows="3" placeholder="Location, deliverables, duration..."></textarea>
+              </div>
+              <div class="field full actions">
+                <button type="submit" class="btn-primary">Send to WhatsApp (0723344343)</button>
+                <button type="button" class="btn" onclick="copyWebhookJson()">Copy Webhook JSON</button>
+                <button type="button" class="btn" onclick="exportQueueJson()">Export Queue JSON</button>
+              </div>
+            </div>
+          </form>
+          <div id="orderStatus" class="status-msg"></div>
+        </div>
+
+        <div class="card reveal-line">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3 style="margin:0;">Local Order Queue</h3>
+            <div class="actions">
+              <button type="button" class="btn-sm" onclick="exportQueueJson()">Export JSON</button>
+              <button type="button" class="btn-sm" onclick="clearQueue()">Clear</button>
+            </div>
+          </div>
+          <p>Persisted locally in your browser (<code>localStorage</code>).</p>
+          <div id="queueList"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>REDEYE Creations • Tharusha Hishan Alwis</span>
+      <span>WhatsApp: 0723344343 (+94723344343)</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const OWNER_WA_DISPLAY = "0723344343";
+      const OWNER_WA_LINK = "94723344343";
+      const QUEUE_KEY = "redeye_order_queue_v1";
+      const THEME_KEY = "redeye_theme";
+      const PORTFOLIO_URL_KEY = "redeye_portfolio_url";
+      const DEFAULT_PORTFOLIO_URL = "https://tharushahishanofficial.blogspot.com/";
+
+      const CHANNELS = [
+        { name: "REDEYE Creations", tag: "Main Studio", url: "https://redeyecreations.lk", note: "Commercial films, brand stories & creative direction." },
+        { name: "REDEYE Droneography", tag: "Aerial Unit", url: "https://drone.redeyecreations.lk", note: "CAASL-registered coastal & architectural flights." },
+        { name: "Travel With Redeye", tag: "Expeditions", url: "https://travel.redeyecreations.lk", note: "Slow-travel documentaries across Sri Lanka." },
+        { name: "Ceylon Unscripted", tag: "Editorial Series", url: "https://ceylon.redeyecreations.lk", note: "Raw cultural portraits & field dispatches." }
+      ];
+
+      const BLOG_POSTS = [
+        { title: "Lake House Campaign — Dawn to Dusk", tag: "Promotional", body: "Commercial hospitality coverage pairing Canon XA60 cinema log passes with smooth aerial establishing shots." },
+        { title: "Canon XA60 Multi-Cam Production", tag: "Videography", body: "Dual-XLR audio capture, timecode sync, and broadcast-ready framing for corporate and live events." },
+        { title: "Nikon D5600 Editorial & Wedding Stills", tag: "Photography", body: "Candid ceremonies, portrait lighting, and color-accurate selects calibrated for print and web." },
+        { title: "Macro & Milky Way Night Field Notes", tag: "Astrophotography", body: "Focus-stacked macro studies and low-light Milky Way exposures across coastal and highland skies." }
+      ];
+
+      const PRESETS = {
+        wedding: {
+          serviceType: "Multi-Cam Event (XA60)",
+          clientName: "Wedding & Event Package",
+          brief: "Full-day multi-cam Canon XA60 coverage + Nikon D5600 editorial highlights & highlight reel (Kalutara / Sri Lanka)."
+        },
+        drone: {
+          serviceType: "Aerial Droneography",
+          clientName: "Aerial Drone Reel Package",
+          brief: "CAASL-compliant coastal & architectural drone reel, 4K log captures, and stabilized establishing shots."
+        },
+        promo: {
+          serviceType: "Commercial Promo Video",
+          clientName: "Commercial Promo Package",
+          brief: "Brand campaign film, social cutdowns, color grading, and hospitality/Lake House style storytelling."
+        },
+        astro: {
+          serviceType: "Editorial Photography (D5600)",
+          clientName: "Macro & Astro Shoot Package",
+          brief: "Focus-stacked macro stills and low-light Milky Way night session with calibrated RAW deliverables."
+        }
+      };
+
+      const I18N = {
+        en: {
+          homeEyebrow: "Kalutara, Sri Lanka • Tharusha Hishan Alwis",
+          homeLead: "Commercial promotional films, multi-cam videography, CAASL-registered droneography, and editorial photography. Featured production notes include Lake House campaigns, Canon XA60 cinema capture, and Nikon D5600 stills.",
+          ctaOrder: "Place an Order",
+          ctaBlog: "Open Portfolio",
+          quickQuoteBtn: "Quick WhatsApp Quote",
+          copyContactBtn: "Copy Contact / WhatsApp",
+          caaslBtn: "Aerial / CAASL Permit Info",
+          replaySplashBtn: "Replay Welcome Splash",
+          exportQueueBtn: "Export Queue JSON",
+          caaslTitle: "Aerial / CAASL Permit Info",
+          caasl1: "Pre-flight airspace check for coastal Kalutara, Katukurunda & resort perimeters.",
+          caasl2: "Civil Aviation Authority of Sri Lanka (CAASL) registration & clearance coordination.",
+          caasl3: "Visual Line of Sight (VLOS) spotter & wind/weather telemetry verification.",
+          caasl4: "No-fly buffer around active airfields, crowds, and restricted heritage zones.",
+          channelsTitle: "Official Website & Channels Hub",
+          aboutBadge: "About Studio • Field Unit",
+          aboutTitle: "Photographer & Aerial Patrol Rig",
+          aboutDesc: "After each dual-door tab transition clears, a non-blocking watermark cameraman enters from the left, aims toward the frame, fires a flash toggle, and sweeps out to the right on a 10-second ambient cycle.",
+          simTitle: "Live Exposure & Telemetry Simulator",
+          blogEyebrow: "Editorial Dispatches & Reels",
+          blogTitle: "Blog - Portfolio",
+          blogLead: "Filter Lake House promotional work, Canon XA60, Nikon D5600, aerial drone cinematography, and event/wedding/macro/Milky Way shoots.",
+          portfolioLinkLabel: "Portfolio Link",
+          copyLinkBtn: "Copy Link",
+          openLinkBtn: "Open Link"
+        },
+        si: {
+          homeEyebrow: "කළුතර, ශ්‍රී ලංකා • තරුෂ හිෂාන් අල්විස්",
+          homeLead: "වාණිජ ප්‍රවර්ධන වීඩියෝ, බහු-කැමරා නිෂ්පාදන, ඩ්‍රෝන් රූගත කිරීම් සහ ඡායාරූපකරණය. Lake House වැඩසටහන්, Canon XA60 සහ Nikon D5600 සටහන් මෙහි ඇතුළත් වේ.",
+          ctaOrder: "ඇණවුමක් දාන්න",
+          ctaBlog: "පෝට්ෆෝලියෝව බලන්න",
+          quickQuoteBtn: "ඉක්මන් WhatsApp මිල ගණන්",
+          copyContactBtn: "දුරකථන අංකය Copy කරන්න",
+          caaslBtn: "CAASL ඩ්‍රෝන් අවසර විස්තර",
+          replaySplashBtn: "Welcome නැවත පෙන්වන්න",
+          exportQueueBtn: "Queue JSON Export",
+          caaslTitle: "ඩ්‍රෝන් / CAASL අවසර විස්තර",
+          caasl1: "කළුතර, කටුකුරුන්ද සහ හෝටල් පරිශ්‍ර සඳහා පියාසැරි පෙර පරීක්ෂාව.",
+          caasl2: "ශ්‍රී ලංකා සිවිල් ගුවන් සේවා අධිකාරිය (CAASL) ලියාපදිංචි සහ අවසර සම්බන්ධීකරණය.",
+          caasl3: "VLOS නිරීක්ෂකයා සහ සුළං/කාලගුණ දත්ත තහවුරු කිරීම.",
+          caasl4: "ගුවන් තොටුපළ, ජනාකීර්ණ සහ සීමිත කලාප වලින් ආරක්ෂිත දුර පවත්වා ගැනීම.",
+          channelsTitle: "නිල වෙබ් අඩවි සහ නාලිකා මධ්‍යස්ථානය",
+          aboutBadge: "ස්ටුඩියෝ විස්තර • ක්ෂේත්‍ර ඒකකය",
+          aboutTitle: "ඡායාරූප ශිල්පියා සහ ඩ්‍රෝන් මුර සංචාරය",
+          aboutDesc: "දොර ඇරී ටැබ් එක විවෘත වූ පසු තත්පර 10කට ආසන්න කාලයකින් කැමරා ශිල්පියෙකුගේ watermark ඡායාව වමෙන් පැමිණ flash ගසා දකුණට යයි.",
+          simTitle: "සජීවී Exposure සහ Telemetry සිමියුලේටරය",
+          blogEyebrow: "කර්තෘ සටහන් සහ Reels",
+          blogTitle: "Blog - Portfolio",
+          blogLead: "Lake House ප්‍රවර්ධන, Canon XA60, Nikon D5600, ඩ්‍රෝන්, Wedding, Macro සහ Milky Way සටහන් සොයන්න.",
+          portfolioLinkLabel: "පෝට්ෆෝලියෝ ලින්ක් එක",
+          copyLinkBtn: "ලින්ක් එක Copy කරන්න",
+          openLinkBtn: "විවෘත කරන්න"
+        }
+      };
+
+      let currentLang = "en";
+      let doorSafetyTimer = null;
+      let doorOpenTimer = null;
+      let doorSwapTimer = null;
+      let splashTimer = null;
+      let splashSubTimer = null;
+      let cameramanDelayTimer = null;
+      let cameramanFlashTimer = null;
+      let cameramanHideTimer = null;
+      let toastTimer = null;
+      let cameramanWatermarkEnabled = true;
+      let isTransitioning = false;
+
+      function $(id) { return document.getElementById(id); }
+
+      function showToast(msg) {
+        const el = $("toastBanner");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove("visible");
+        }, 2600);
+      }
+
+      window.openCaaslModal = function () {
+        const modal = $("caaslModal");
+        if (modal) modal.classList.add("open");
+      };
+
+      window.closeCaaslModal = function () {
+        const modal = $("caaslModal");
+        if (modal) modal.classList.remove("open");
+      };
+
+      window.copyContactWa = function () {
+        copyUrl(OWNER_WA_DISPLAY);
+        showToast("Copied WhatsApp: " + OWNER_WA_DISPLAY);
+      };
+
+      window.openQuickQuote = function (topic) {
+        window.closeCaaslModal();
+        const label = topic || "General Studio Quote";
+        const msg = currentLang === "si"
+          ? `ආයුබෝවන් REDEYE Creations, මට ${label} සඳහා මිල ගණන් (Quote) දැනගන්න අවශ්‍යයි.`
+          : `Hello REDEYE Creations, I would like a quote for: ${label} (Kalutara / Sri Lanka).`;
+        const url = `https://wa.me/${OWNER_WA_LINK}?text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+        showToast("Opening WhatsApp Quote (" + OWNER_WA_DISPLAY + ")");
+      };
+
+      window.applyPreset = function (key) {
+        const preset = PRESETS[key];
+        if (!preset) return;
+        const serviceEl = $("serviceType");
+        const nameEl = $("clientName");
+        const phoneEl = $("clientPhone");
+        const briefEl = $("brief");
+        if (serviceEl) serviceEl.value = preset.serviceType;
+        if (nameEl) nameEl.value = preset.clientName;
+        if (briefEl) briefEl.value = preset.brief;
+
+        const payload = {
+          brand: "REDEYE Creations",
+          owner: "Tharusha Hishan Alwis",
+          ownerWhatsApp: OWNER_WA_DISPLAY,
+          clientName: preset.clientName,
+          clientPhone: (phoneEl && phoneEl.value.trim()) || OWNER_WA_DISPLAY,
+          serviceType: preset.serviceType,
+          shootDate: ($("shootDate") && $("shootDate").value) || "TBD",
+          brief: preset.brief,
+          createdAt: new Date().toISOString()
+        };
+        const queue = loadQueue();
+        queue.unshift(payload);
+        saveQueue(queue);
+        renderQueue();
+        updateSim();
+        $("orderStatus").textContent = `Preset queued: ${preset.clientName}`;
+        showToast("Preset added to Order Queue");
+      };
+
+      window.exportQueueJson = function () {
+        const list = loadQueue();
+        const json = JSON.stringify(list, null, 2);
+        copyUrl(json);
+        try {
+          const blob = new Blob([json], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "redeye-order-queue.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (_) {}
+        const statusEl = $("orderStatus");
+        if (statusEl) statusEl.textContent = `Exported ${list.length} queued item(s) to JSON & clipboard.`;
+        showToast("Queue JSON exported & copied");
+      };
+
+      function initTheme() {
+        let saved = "dark";
+        try {
+          const raw = localStorage.getItem(THEME_KEY);
+          if (raw && ["dark", "light", "neon"].includes(raw)) saved = raw;
+        } catch (_) {}
+        window.setTheme(saved);
+      }
+
+      window.setTheme = function (themeName) {
+        const valid = ["dark", "light", "neon"].includes(themeName) ? themeName : "dark";
+        document.documentElement.setAttribute("data-theme", valid);
+        try { localStorage.setItem(THEME_KEY, valid); } catch (_) {}
+        ["dark", "light", "neon"].forEach((t) => {
+          const btn = $("theme-" + t);
+          if (btn) btn.setAttribute("aria-pressed", t === valid ? "true" : "false");
+        });
+      };
+
+      function initPortfolioUrl() {
+        const input = $("portfolioUrlInput");
+        if (!input) return;
+        try {
+          const saved = localStorage.getItem(PORTFOLIO_URL_KEY);
+          input.value = saved && saved.trim() ? saved.trim() : DEFAULT_PORTFOLIO_URL;
+        } catch (_) {
+          input.value = DEFAULT_PORTFOLIO_URL;
+        }
+      }
+
+      window.savePortfolioUrl = function () {
+        const input = $("portfolioUrlInput");
+        if (!input) return DEFAULT_PORTFOLIO_URL;
+        const val = (input.value || "").trim() || DEFAULT_PORTFOLIO_URL;
+        input.value = val;
+        try { localStorage.setItem(PORTFOLIO_URL_KEY, val); } catch (_) {}
+        return val;
+      };
+
+      window.copyPortfolioUrl = function () {
+        const url = window.savePortfolioUrl();
+        window.copyUrl(url);
+        showToast("Portfolio link copied");
+      };
+
+      window.openPortfolioUrl = function () {
+        const val = window.savePortfolioUrl();
+        const safeUrl = /^https?:\/\//i.test(val) ? val : DEFAULT_PORTFOLIO_URL;
+        window.open(safeUrl, "_blank", "noopener,noreferrer");
+      };
+
+      window.openPortfolioTab = function () {
+        const targetUrl = window.savePortfolioUrl() || DEFAULT_PORTFOLIO_URL;
+        const safeUrl = /^https?:\/\//i.test(targetUrl) ? targetUrl : DEFAULT_PORTFOLIO_URL;
+        window.open(safeUrl, "_blank", "noopener,noreferrer");
+      };
+
+      window.openOrderTab = function () {
+        window.requestTab("order", () => {
+          const nameInput = $("clientName");
+          if (nameInput) {
+            try { nameInput.focus({ preventScroll: true }); } catch (_) { nameInput.focus(); }
+          }
+        });
+      };
+
+      function hideCameramanWatermark() {
+        clearTimeout(cameramanFlashTimer);
+        clearTimeout(cameramanHideTimer);
+        const overlay = $("cameramanWatermarkOverlay");
+        if (overlay) overlay.classList.remove("active", "flashing");
+      }
+
+      function triggerCameramanWatermarkNow() {
+        if (!cameramanWatermarkEnabled) return;
+        const overlay = $("cameramanWatermarkOverlay");
+        if (!overlay) return;
+        hideCameramanWatermark();
+        const sil = overlay.querySelector(".cm-silhouette");
+        if (sil) {
+          sil.style.animation = "none";
+          void sil.offsetWidth;
+          sil.style.animation = "";
+        }
+        overlay.classList.add("active");
+        cameramanFlashTimer = setTimeout(() => {
+          if (cameramanWatermarkEnabled) overlay.classList.add("flashing");
+        }, 2150);
+        cameramanHideTimer = setTimeout(() => {
+          hideCameramanWatermark();
+        }, 4350);
+      }
+
+      function schedulePostDoorCameramanCycle(delayMs) {
+        clearTimeout(cameramanDelayTimer);
+        if (!cameramanWatermarkEnabled) return;
+        cameramanDelayTimer = setTimeout(() => {
+          triggerCameramanWatermarkNow();
+        }, typeof delayMs === "number" ? delayMs : 10000);
+      }
+
+      window.toggleCameramanWatermark = function () {
+        cameramanWatermarkEnabled = !cameramanWatermarkEnabled;
+        const btn = $("cmToggleBtn");
+        if (btn) {
+          btn.textContent = cameramanWatermarkEnabled ? "Watermark: ON" : "Watermark: OFF";
+          btn.setAttribute("aria-pressed", cameramanWatermarkEnabled ? "true" : "false");
+        }
+        if (!cameramanWatermarkEnabled) {
+          clearTimeout(cameramanDelayTimer);
+          hideCameramanWatermark();
+          showToast("Cameraman Watermark: OFF");
+        } else {
+          schedulePostDoorCameramanCycle(10000);
+          showToast("Cameraman Watermark: ON");
+        }
+      };
+
+      window.testCameramanFlash = function () {
+        const wasEnabled = cameramanWatermarkEnabled;
+        cameramanWatermarkEnabled = true;
+        const btn = $("cmToggleBtn");
+        if (btn) {
+          btn.textContent = "Watermark: ON";
+          btn.setAttribute("aria-pressed", "true");
+        }
+        triggerCameramanWatermarkNow();
+        if (!wasEnabled) schedulePostDoorCameramanCycle(10000);
+      };
+
+      function forceClearOverlays() {
+        isTransitioning = false;
+        clearTimeout(doorSafetyTimer);
+        clearTimeout(doorOpenTimer);
+        clearTimeout(doorSwapTimer);
+        const door = $("doorOverlay");
+        if (door) {
+          door.classList.remove("active", "closing", "opening");
+          door.style.pointerEvents = "none";
+        }
+      }
+
+      function showError(msg) {
+        forceClearOverlays();
+        const banner = $("errorBanner");
+        const text = $("errorText");
+        if (text) text.textContent = "Recovery Notice: " + (msg || "Unexpected error cleared.");
+        if (banner) banner.style.display = "flex";
+      }
+
+      window.resetSystemState = function () {
+        forceClearOverlays();
+        hideCameramanWatermark();
+        window.closeCaaslModal();
+        const banner = $("errorBanner");
+        if (banner) banner.style.display = "none";
+        applyTabImmediate("home", true);
+        schedulePostDoorCameramanCycle(10000);
+      };
+
+      window.addEventListener("error", (e) => showError(e.message));
+      window.addEventListener("unhandledrejection", (e) => {
+        showError(e.reason && e.reason.message ? e.reason.message : "Async error");
+      });
+
+      function buildHeroChars() {
+        const el = $("heroHeading");
+        if (!el) return;
+        const text = el.getAttribute("data-text") || el.textContent || "";
+        el.innerHTML = "";
+        [...text].forEach((ch, idx) => {
+          const span = document.createElement("span");
+          span.className = "hero-char";
+          span.style.animationDelay = (idx * 0.028) + "s";
+          span.textContent = ch === " " ? "\u00A0" : ch;
+          el.appendChild(span);
+        });
+      }
+
+      function triggerTextReveal(panel) {
+        if (!panel) return;
+        panel.classList.remove("reveal-active");
+        panel.classList.add("reveal-pending");
+        const lines = panel.querySelectorAll(".reveal-line");
+        lines.forEach((line, i) => {
+          line.style.animationDelay = (0.08 + i * 0.09) + "s";
+        });
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            panel.classList.remove("reveal-pending");
+            panel.classList.add("reveal-active");
+          });
+        });
+      }
+
+      /**
+       * Sequenced, staggered animation for the active main navigation tab/tag
+       * and its primary heading, respecting prefers-reduced-motion.
+       */
+      function animateTabTags(tabName) {
+        const valid = ["home", "blog", "order"].includes(tabName) ? tabName : "home";
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const tabs = ["home", "blog", "order"].map((n) => $("tab-" + n)).filter(Boolean);
+
+        tabs.forEach((btn, idx) => {
+          btn.classList.remove("tag-animating");
+          if (reduced) return;
+          const isTarget = btn.id === "tab-" + valid;
+          const delay = isTarget ? 0 : (idx + 1) * 85;
+          setTimeout(() => {
+            void btn.offsetWidth;
+            btn.classList.add("tag-animating");
+          }, delay);
+        });
+
+        const headingMap = {
+          home: $("heroHeading"),
+          blog: $("blogHeading"),
+          order: $("orderHeading")
+        };
+        const targetHeading = headingMap[valid];
+        if (targetHeading && !reduced) {
+          targetHeading.classList.remove("heading-shutter-reveal");
+          void targetHeading.offsetWidth;
+          targetHeading.classList.add("heading-shutter-reveal");
+          if (valid === "home") buildHeroChars();
+        }
+      }
+      window.animateTabTags = animateTabTags;
+
+      function applyTabImmediate(tabName, reveal) {
+        const valid = ["home", "blog", "order"].includes(tabName) ? tabName : "home";
+        ["home", "blog", "order"].forEach((name) => {
+          const tab = $("tab-" + name);
+          const panel = $("panel-" + name);
+          const active = name === valid;
+          if (tab) tab.setAttribute("aria-selected", active ? "true" : "false");
+          if (panel) {
+            panel.classList.toggle("active", active);
+            if (active && reveal) {
+              triggerTextReveal(panel);
+              animateTabTags(valid);
+            }
+          }
+        });
+      }
+
+      function runDoorTransition(onAfterDoorsOpen) {
+        try {
+          const door = $("doorOverlay");
+          if (!door) {
+            if (typeof onAfterDoorsOpen === "function") onAfterDoorsOpen();
+            return;
+          }
+          forceClearOverlays();
+          isTransitioning = true;
+          door.classList.add("active");
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              door.classList.add("closing");
+            });
+          });
+
+          doorSwapTimer = setTimeout(() => {
+            try {
+              if (typeof onAfterDoorsOpen === "function") onAfterDoorsOpen();
+            } catch (err) {
+              showError(err.message);
+            }
+          }, 1260);
+
+          doorOpenTimer = setTimeout(() => {
+            door.classList.remove("closing");
+            door.classList.add("opening");
+            schedulePostDoorCameramanCycle(10000);
+          }, 1520);
+
+          // Guaranteed 3200ms safety clear so clicks are never blocked
+          doorSafetyTimer = setTimeout(() => {
+            forceClearOverlays();
+          }, 3200);
+        } catch (err) {
+          showError(err.message);
+        }
+      }
+
+      window.requestTab = function (tabName, afterOpen) {
+        try {
+          if (isTransitioning) forceClearOverlays();
+          window.scrollTo({ top: 0, behavior: "instant" });
+          runDoorTransition(() => {
+            applyTabImmediate(tabName, true);
+            if (typeof afterOpen === "function") afterOpen();
+          });
+        } catch (err) {
+          showError(err.message);
+        }
+      };
+
+      function hideSplash() {
+        clearTimeout(splashTimer);
+        clearTimeout(splashSubTimer);
+        const splash = $("splashScreen");
+        if (splash) {
+          splash.classList.add("hidden");
+          splash.style.pointerEvents = "none";
+        }
+        const homePanel = $("panel-home");
+        if (homePanel && homePanel.classList.contains("active")) {
+          triggerTextReveal(homePanel);
+          animateTabTags("home");
+        }
+        schedulePostDoorCameramanCycle(10000);
+      }
+
+      window.replaySplash = function () {
+        try {
+          forceClearOverlays();
+          const splash = $("splashScreen");
+          const lettersEl = $("welcomeLetters");
+          const subEl = $("splashSub");
+          if (!splash || !lettersEl) return;
+
+          clearTimeout(splashTimer);
+          clearTimeout(splashSubTimer);
+
+          lettersEl.innerHTML = "";
+          const word = "WELCOME";
+          [...word].forEach((ch, idx) => {
+            const span = document.createElement("span");
+            span.textContent = ch;
+            span.style.animationDelay = (0.35 + idx * 0.55) + "s";
+            lettersEl.appendChild(span);
+          });
+
+          if (subEl) subEl.classList.remove("visible");
+
+          const drone = splash.querySelector(".drone-svg");
+          if (drone) {
+            drone.style.animation = "none";
+            void drone.offsetWidth;
+            drone.style.animation = "";
+          }
+
+          splash.style.pointerEvents = "auto";
+          splash.classList.remove("hidden");
+
+          splashSubTimer = setTimeout(() => {
+            if (subEl) subEl.classList.add("visible");
+          }, 3600);
+
+          // ~5.2s splash with guaranteed auto-dismiss safety
+          splashTimer = setTimeout(hideSplash, 5250);
+        } catch (_) {
+          hideSplash();
+        }
+      };
+
+      window.toggleLang = function () {
+        currentLang = currentLang === "en" ? "si" : "en";
+        const dict = I18N[currentLang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+        renderChannels();
+        renderBlog();
+        showToast(currentLang === "si" ? "භාෂාව: සිංහල" : "Language: English");
+      };
+
+      function renderChannels() {
+        const grid = $("channelsGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        CHANNELS.forEach((ch, idx) => {
+          const card = document.createElement("div");
+          card.className = "card reveal-line";
+          card.innerHTML = `
+            <span class="badge">${ch.tag}</span>
+            <h3>${ch.name}</h3>
+            <p>${ch.note}</p>
+            <div class="actions">
+              <a class="btn-sm" href="${ch.url}" target="_blank" rel="noopener noreferrer">Open</a>
+              <button type="button" class="btn-sm" onclick="togglePreview(${idx})">Preview</button>
+              <button type="button" class="btn-sm" onclick="copyUrl('${ch.url}')">Copy URL</button>
+            </div>
+            <div class="preview-box" id="prev-${idx}" style="display:none;">
+              Safe Link: <strong>${ch.url}</strong> — Direct iframe embeds are avoided to prevent blank X-Frame-Options screens.
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      window.togglePreview = function (idx) {
+        const box = $("prev-" + idx);
+        if (!box) return;
+        box.style.display = box.style.display === "none" ? "block" : "none";
+      };
+
+      window.copyUrl = function (text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(() => {});
+          }
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (_) {}
+      };
+
+      window.updateSim = function () {
+        const iso = Number($("isoRange").value);
+        const shutter = Number($("shutterRange").value);
+        const alt = Number($("altRange").value);
+        $("isoVal").textContent = iso;
+        $("shutterVal").textContent = shutter;
+        $("altVal").textContent = alt;
+
+        const queueCount = loadQueue().length;
+        const ev = (Math.log2(iso / 100) + Math.log2(shutter / 100)).toFixed(1);
+        const zone = alt > 90 ? "CAASL High-Altitude Caution" : "Nominal Frame";
+        $("evReadout").innerHTML = `
+          <span><strong>EV Offset:</strong> ${ev} stops</span>
+          <span><strong>Telemetry:</strong> ${zone} (${alt}m)</span>
+          <span><strong>Queued Orders:</strong> ${queueCount}</span>
+        `;
+      };
+
+      window.renderBlog = function () {
+        const grid = $("blogGrid");
+        if (!grid) return;
+        const q = (($("blogSearch") && $("blogSearch").value) || "").trim().toLowerCase();
+        const filtered = BLOG_POSTS.filter((p) => !q || (p.title + p.tag + p.body).toLowerCase().includes(q));
+        grid.innerHTML = "";
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="card"><p>No matching production notes found.</p></div>`;
+          return;
+        }
+        filtered.forEach((post) => {
+          const card = document.createElement("div");
+          card.className = "card reveal-line";
+          card.innerHTML = `<span class="badge">${post.tag}</span><h3>${post.title}</h3><p>${post.body}</p>`;
+          grid.appendChild(card);
+        });
+      };
+
+      window.toggleWaLock = function () {
+        const input = $("ownerWa");
+        const btn = $("lockWaBtn");
+        if (!input || !btn) return;
+        const isLocked = input.hasAttribute("readonly");
+        if (isLocked) {
+          input.removeAttribute("readonly");
+          btn.textContent = "Lock";
+        } else {
+          input.value = OWNER_WA_DISPLAY;
+          input.setAttribute("readonly", "readonly");
+          btn.textContent = "Unlock";
+        }
+      };
+
+      function loadQueue() {
+        try {
+          const raw = localStorage.getItem(QUEUE_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveQueue(list) {
+        try { localStorage.setItem(QUEUE_KEY, JSON.stringify(list)); } catch (_) {}
+      }
+
+      function renderQueue() {
+        const box = $("queueList");
+        if (!box) return;
+        const list = loadQueue();
+        if (!list.length) {
+          box.innerHTML = `<div class="queue-item">No commissions queued yet.</div>`;
+          return;
+        }
+        box.innerHTML = list.map((item) => `
+          <div class="queue-item">
+            <strong>${item.clientName}</strong> • ${item.serviceType}<br/>
+            <span>Client WA: ${item.clientPhone} | Date: ${item.shootDate || "TBD"} | Owner: ${item.ownerWhatsApp}</span>
+          </div>
+        `).join("");
+      }
+
+      function buildPayload() {
+        return {
+          brand: "REDEYE Creations",
+          owner: "Tharusha Hishan Alwis",
+          ownerWhatsApp: ($("ownerWa").value || OWNER_WA_DISPLAY).trim(),
+          clientName: ($("clientName").value || "").trim(),
+          clientPhone: ($("clientPhone").value || "").trim(),
+          serviceType: $("serviceType").value,
+          shootDate: $("shootDate").value,
+          brief: ($("brief").value || "").trim(),
+          createdAt: new Date().toISOString()
+        };
+      }
+
+      window.submitOrder = function (e) {
+        e.preventDefault();
+        try {
+          const payload = buildPayload();
+          const queue = loadQueue();
+          queue.unshift(payload);
+          saveQueue(queue);
+          renderQueue();
+          updateSim();
+
+          const text = encodeURIComponent(
+            `REDEYE Creations Booking\nName: ${payload.clientName}\nClient WA: ${payload.clientPhone}\nService: ${payload.serviceType}\nDate: ${payload.shootDate || "TBD"}\nBrief: ${payload.brief || "-"}`
+          );
+          const digits = payload.ownerWhatsApp.replace(/\D/g, "");
+          const waTarget = digits === OWNER_WA_DISPLAY ? OWNER_WA_LINK : digits;
+          const url = `https://wa.me/${waTarget}?text=${text}`;
+          window.open(url, "_blank", "noopener,noreferrer");
+          $("orderStatus").textContent = `Queued & routed to WhatsApp (${OWNER_WA_DISPLAY}).`;
+          showToast("Booking queued & opened in WhatsApp");
+        } catch (err) {
+          showError(err.message);
+        }
+      };
+
+      window.copyWebhookJson = function () {
+        const json = JSON.stringify(buildPayload(), null, 2);
+        copyUrl(json);
+        $("orderStatus").textContent = "Webhook JSON copied to clipboard.";
+        showToast("Webhook JSON copied");
+      };
+
+      window.clearQueue = function () {
+        saveQueue([]);
+        renderQueue();
+        updateSim();
+        $("orderStatus").textContent = "Local queue cleared.";
+        showToast("Order queue cleared");
+      };
+
+      // Boot sequence
+      try {
+        initTheme();
+        initPortfolioUrl();
+        buildHeroChars();
+        renderChannels();
+        renderBlog();
+        renderQueue();
+        updateSim();
+        const skipBtn = $("skipSplashBtn");
+        if (skipBtn) skipBtn.addEventListener("click", hideSplash);
+        replaySplash();
+      } catch (err) {
+        hideSplash();
+        showError(err.message);
+      }
+    })();
+  </script>
+</body>
+</html>
